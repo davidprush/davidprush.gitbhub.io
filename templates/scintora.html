@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="/assets/scintora.css">
+{% endblock %}
+
+{% block content %}
+<section class="scintora-hero" aria-labelledby="scintora-heading">
+  <div class="scintora-hero-head">
+    <div>
+      <p class="eyebrow">Apple Silicon &middot; Swift + Metal &middot; v1.2.0</p>
+      <h1 id="scintora-heading" class="scintora-title">Scintora 1.2.0</h1>
+      <p class="scintora-tagline">A terminal that glides.</p>
+    </div>
+    <div class="scintora-lead-wrap">
+      <p class="scintora-lead">
+        Native Apple Silicon terminal built in Swift and Metal. Smooth 120Hz scrolling, discreet command blocks with right-click copy, persistent sessions that survive restarts, and review-first local AI.
+      </p>
+      <div class="scintora-actions">
+        <a class="btn primary" href="https://github.com/davidprush/scintora/releases/latest" rel="noopener">Download Scintora 1.2.0</a>
+        <a class="btn ghost" href="https://github.com/davidprush/scintora" rel="noopener">View on GitHub</a>
+        <a class="btn ghost" href="/articles/scintora-1-2-0/">Launch Article</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="scintora-stage">
+    <div class="scintora-video-frame">
+      <video
+        class="scintora-video"
+        playsinline
+        autoplay
+        loop
+        muted
+        preload="metadata"
+        poster="/scintora/media/scintora-1.2.0-demo-poster.png"
+        width="2480"
+        height="1600"
+        aria-label="Scintora 1.2.0 demo showing smooth Metal scrolling and right-click command block copy">
+        <source src="/scintora/media/scintora-1.2.0-demo.webm" type="video/webm">
+        <source src="/scintora/media/scintora-1.2.0-demo.mp4" type="video/mp4">
+      </video>
+      <noscript>
+        <a class="scintora-noscript-fallback" href="/scintora/media/scintora-1.2.0-demo.gif">
+          <img src="/scintora/media/scintora-1.2.0-demo-poster.png" alt="Scintora 1.2.0 terminal preview with discreet command blocks and right-click menu" width="2480" height="1600">
+          <span class="scintora-noscript-badge">Open animated GIF fallback</span>
+        </a>
+      </noscript>
+    </div>
+    <div class="scintora-stage-bar">
+      <div class="scintora-stage-meta">
+        <span class="scintora-pill">Metal 120Hz</span>
+        <span>Retina capture &middot; smooth scroll &amp; right-click block copy</span>
+      </div>
+      <a class="scintora-fallback-link" href="/scintora/media/scintora-1.2.0-demo.gif">GIF fallback</a>
+    </div>
+  </div>
+</section>
+
+<section class="scintora-section" aria-labelledby="features-heading">
+  <div class="section-head">
+    <h2 id="features-heading">Built for speed, clarity, and continuity</h2>
+    <p>Four details that define Scintora 1.2.0</p>
+  </div>
+  <div class="scintora-features">
+    <article class="feature-card">
+      <span class="feature-kicker">01 &middot; Rendering</span>
+      <h3>Smooth scrolling</h3>
+      <p>
+        Sub-pixel Metal scrolling tracks trackpad momentum at 120Hz without tearing or frame drops, keeping glyph edges razor-sharp even while build logs stream across the screen.
+      </p>
+    </article>
+
+    <article class="feature-card">
+      <span class="feature-kicker">02 &middot; Command Blocks</span>
+      <h3>Discreet command blocks with right-click copy</h3>
+      <p>
+        Subtle hairlines separate each command and its output without heavy card chrome. Right-click anywhere inside a block to grab exactly what you need on the first try.
+      </p>
+      <div class="menu-chips" aria-label="Right-click block copy actions">
+        <span class="menu-chip">Copy Command</span>
+        <span class="menu-chip">Copy Output</span>
+        <span class="menu-chip">Copy Full Block</span>
+      </div>
+    </article>
+
+    <article class="feature-card">
+      <span class="feature-kicker">03 &middot; Resilience</span>
+      <h3>Sessions that persist through restarts</h3>
+      <p>
+        A lightweight local login-item helper holds your PTY sessions open when Scintora quits, upgrades, or restarts. Reopen the window and every running shell, build, and scrollback buffer is still right there.
+      </p>
+    </article>
+
+    <article class="feature-card">
+      <span class="feature-kicker">04 &middot; Apple Silicon + Local AI</span>
+      <h3>Native Swift + Metal with local AI</h3>
+      <p>
+        Written natively in Swift and Metal for Apple Silicon—no Electron wrapper, no telemetry. Optional local AI drafts commands into the prompt bar for your review, and nothing executes until you press Return.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section class="scintora-section" aria-labelledby="appearances-heading">
+  <div class="section-head">
+    <h2 id="appearances-heading">Light &amp; Dark appearances</h2>
+    <p>Discreet command blocks and native macOS chrome in both system modes</p>
+  </div>
+  <div class="shot-pair">
+    <figure class="shot-card">
+      <img src="/scintora/media/1-dark-blocks-selected.png" alt="Scintora 1.2.0 in Dark mode showing discreet command blocks with active selection" width="2480" height="1600" loading="lazy" decoding="async">
+      <figcaption>
+        <span><strong>Dark appearance</strong> &middot; selected command block with subtle hairlines</span>
+        <span class="shot-tag">Retina Dark</span>
+      </figcaption>
+    </figure>
+
+    <figure class="shot-card">
+      <img src="/scintora/media/2-light-blocks-selected.png" alt="Scintora 1.2.0 in Light mode showing discreet command blocks with active selection" width="2480" height="1600" loading="lazy" decoding="async">
+      <figcaption>
+        <span><strong>Light appearance</strong> &middot; matching native macOS chrome and legible contrast</span>
+        <span class="shot-tag">Retina Light</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <!--
+  SLOT RESERVED FOR V2 TRANSLUCENT BLUR RENDERS (pending @Scintora re-render):
+  When 1-dark-blur-terminal-v2.png and 2-light-blur-terminal-v2.png are verified and copied into /scintora/media/,
+  uncomment this pair to showcase translucent window blur alongside the blocks pair above:
+  <div class="shot-pair" style="margin-top: 14px;">
+    <figure class="shot-card">
+      <img src="/scintora/media/1-dark-blur-terminal-v2.png" alt="Scintora 1.2.0 Dark translucent blur appearance" width="2480" height="1600" loading="lazy" decoding="async">
+      <figcaption>
+        <span><strong>Dark blur</strong> &middot; native macOS vibrancy and crisp foreground contrast</span>
+        <span class="shot-tag">Retina Dark</span>
+      </figcaption>
+    </figure>
+    <figure class="shot-card">
+      <img src="/scintora/media/2-light-blur-terminal-v2.png" alt="Scintora 1.2.0 Light translucent blur appearance" width="2480" height="1600" loading="lazy" decoding="async">
+      <figcaption>
+        <span><strong>Light blur</strong> &middot; soft frosted window translucency on macOS</span>
+        <span class="shot-tag">Retina Light</span>
+      </figcaption>
+    </figure>
+  </div>
+  -->
+</section>
+
+<section class="scintora-cta-panel" aria-labelledby="download-heading">
+  <div class="scintora-cta-copy">
+    <h2 id="download-heading">Try Scintora 1.2.0 on Apple Silicon</h2>
+    <p>
+      Open-source under MIT, built for macOS on Apple Silicon, with signed release builds on GitHub and zero external tracking.
+    </p>
+  </div>
+  <div class="scintora-actions">
+    <a class="btn primary" href="https://github.com/davidprush/scintora/releases/latest" rel="noopener">Download Latest Release</a>
+    <a class="btn ghost" href="https://github.com/davidprush/scintora" rel="noopener">Source on GitHub</a>
+    <a class="btn ghost" href="/articles/scintora-1-2-0/">Read the Launch Post</a>
+  </div>
+</section>
+{% endblock %}

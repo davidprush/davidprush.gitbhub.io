@@ -74,14 +74,15 @@
       "name": "Scintora",
       "slug": "scintora",
       "tier": "suite",
-      "version": "v1.1.2",
+      "version": "v1.2.0",
       "prerelease": false,
       "tagline": "Sessions that stay.",
       "repoUrl": "https://github.com/davidprush/scintora",
       "screenshots": {
         "dark": "assets/screenshots/scintora-dark.png",
         "light": "assets/screenshots/scintora-light.png"
-      }
+      },
+      "url": "/scintora/"
     },
     {
       "name": "Gambora",

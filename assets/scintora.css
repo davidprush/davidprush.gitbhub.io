@@ -1,0 +1,337 @@
+/* Scintora 1.2.0 Showcase — Liquid-Glass Dark & Light System */
+
+.scintora-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  padding: 36px 4px 20px;
+}
+
+.scintora-hero-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 24px;
+  align-items: end;
+}
+
+.scintora-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(46px, 6.2vw, 76px);
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  margin: 0 0 12px;
+}
+
+.scintora-tagline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--cyan);
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.15;
+  margin: 0;
+}
+
+.scintora-lead-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.scintora-lead {
+  margin: 0;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.scintora-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.scintora-actions .btn {
+  min-height: 44px;
+  padding: 11px 20px;
+}
+
+/* Video showcase frame */
+.scintora-stage {
+  border-radius: 22px;
+  padding: 12px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  box-shadow: var(--shadow), inset 0 1px 0 var(--glass-inset);
+}
+
+.scintora-video-frame {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--pic-bg);
+  aspect-ratio: 2480 / 1600;
+}
+
+.scintora-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--pic-bg);
+}
+
+.scintora-noscript-fallback {
+  display: block;
+  position: relative;
+}
+
+.scintora-noscript-fallback img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.scintora-noscript-badge {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--glass-strong);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cyan);
+}
+
+.scintora-stage-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  padding: 12px 6px 2px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.scintora-stage-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.scintora-pill {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--cyan);
+  background: var(--chip);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+.scintora-fallback-link {
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 2px;
+}
+
+.scintora-fallback-link:hover {
+  text-decoration: underline;
+}
+
+/* Feature grid */
+.scintora-section {
+  margin-top: 32px;
+}
+
+.scintora-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.feature-card {
+  border-radius: 20px;
+  padding: 22px 22px 24px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: var(--shadow), inset 0 1px 0 var(--glass-inset);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.feature-kicker {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.feature-card h3 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+}
+
+.feature-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.menu-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.menu-chip {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink);
+  background: var(--row-bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 10px;
+}
+
+/* Light & Dark screenshot pair */
+.shot-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.shot-card {
+  margin: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: var(--shadow), inset 0 1px 0 var(--glass-inset);
+}
+
+.shot-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2480 / 1600;
+  object-fit: cover;
+  background: var(--pic-bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.shot-card figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 13px 16px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.shot-card figcaption strong {
+  color: var(--ink);
+  font-weight: 620;
+}
+
+.shot-tag {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--amber);
+  white-space: nowrap;
+}
+
+/* Bottom CTA banner */
+.scintora-cta-panel {
+  margin-top: 32px;
+  border-radius: 22px;
+  padding: 26px 26px;
+  background: var(--glass-strong);
+  border: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  box-shadow: var(--shadow), inset 0 1px 0 var(--glass-inset);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 24px;
+}
+
+.scintora-cta-copy h2 {
+  margin: 0 0 6px;
+  font-size: 26px;
+  letter-spacing: -0.025em;
+}
+
+.scintora-cta-copy p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+  max-width: 560px;
+  line-height: 1.48;
+}
+
+/* iPad & Tablet (820px–1024px) */
+@media (max-width: 1040px) {
+  .scintora-hero-head {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .scintora-stage {
+    padding: 10px;
+  }
+}
+
+/* Mobile (390px) */
+@media (max-width: 680px) {
+  .scintora-hero {
+    padding: 22px 2px 12px;
+    gap: 18px;
+  }
+  .scintora-lead {
+    font-size: 15.5px;
+  }
+  .scintora-actions {
+    flex-direction: column;
+  }
+  .scintora-actions .btn {
+    width: 100%;
+  }
+  .scintora-features,
+  .shot-pair {
+    grid-template-columns: 1fr;
+  }
+  .feature-card {
+    padding: 18px;
+  }
+  .shot-card figcaption {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .scintora-cta-panel {
+    padding: 20px 18px;
+  }
+}

@@ -19,6 +19,9 @@
   <meta property="og:url" content="{{ canonical_url }}">
   <meta property="og:site_name" content="David P. Rush">
   <meta property="og:image" content="{{ og_image | default('https://davidprush.com/og-card-1200x630.png') }}">
+  {% if og_image_width is defined and og_image_width %}<meta property="og:image:width" content="{{ og_image_width }}">{% endif %}
+  {% if og_image_height is defined and og_image_height %}<meta property="og:image:height" content="{{ og_image_height }}">{% endif %}
+  {% if og_image_alt is defined and og_image_alt %}<meta property="og:image:alt" content="{{ og_image_alt }}">{% endif %}
   {% if article is defined and article %}
   <meta property="article:published_time" content="{{ article.date_iso }}">
   {% if article.updated_iso %}<meta property="article:modified_time" content="{{ article.updated_iso }}">{% endif %}
@@ -28,8 +31,10 @@
   <meta name="twitter:title" content="{{ og_title | default(page_title) }}">
   <meta name="twitter:description" content="{{ og_description | default(page_description) }}">
   <meta name="twitter:image" content="{{ og_image | default('https://davidprush.com/og-card-1200x630.png') }}">
+  {% if og_image_alt is defined and og_image_alt %}<meta name="twitter:image:alt" content="{{ og_image_alt }}">{% endif %}
   <link rel="stylesheet" href="/assets/styles.css">
   <link rel="stylesheet" href="/assets/articles.css">
+  {% block extra_head %}{% endblock %}
 </head>
 <body>
   <div class="wrap">
@@ -39,7 +44,7 @@
         <a href="/#suite">Suite</a>
         <a href="/#themes">Themes</a>
         <a href="/#systems">Systems</a>
-        <a href="/articles/" aria-current="page">Articles</a>
+        <a href="/articles/"{% if active_nav | default('articles') == 'articles' %} aria-current="page"{% endif %}>Articles</a>
         <a href="https://github.com/davidprush" rel="noopener">GitHub</a>
       </nav>
       <div class="mode" aria-label="Appearance mode">

@@ -56,6 +56,7 @@ ROOT_STATIC_DIRS = [
     "assets",
     "data",
     "docs",
+    "scintora",
 ]
 
 ALLOWED_FRONTMATTER_KEYS = {
@@ -591,6 +592,27 @@ def build_site(repo_root: Path, content_dir: Path, templates_dir: Path, out_dir:
         (f"{SITE_URL}/articles/", articles[0]["date_iso"] if articles else None),
         (f"{SITE_URL}/articles/archive/", articles[0]["date_iso"] if articles else None),
     ]
+
+    # 0. Dedicated /scintora/ showcase page
+    scintora_tpl = env.get_template("scintora.html")
+    scintora_canonical = f"{SITE_URL}/scintora/"
+    write_html(
+        out_dir / "scintora" / "index.html",
+        scintora_tpl.render(
+            page_title="Scintora 1.2.0 — A terminal that glides | David P. Rush",
+            page_description="Native Apple Silicon terminal built in Swift and Metal with 120Hz smooth scrolling, discreet command blocks with right-click copy, persistent sessions, and review-first local AI.",
+            canonical_url=scintora_canonical,
+            og_title="Scintora 1.2.0 — A terminal that glides",
+            og_description="120Hz Metal smooth scrolling, discreet command blocks with right-click copy, persistent sessions across restarts, and native Swift + Metal with local AI.",
+            og_type="website",
+            og_image=f"{SITE_URL}/scintora/media/scintora-1.2.0-demo-poster.png",
+            og_image_width=2480,
+            og_image_height=1600,
+            og_image_alt="Scintora 1.2.0 native macOS terminal showing smooth scrolling, discreet command blocks, and right-click copy menu",
+            active_nav="scintora",
+        ),
+    )
+    sitemap_urls.append((scintora_canonical, "2026-12-28"))
 
     # 1. Paginated Articles Index (/articles/ and /articles/page/<n>/)
     index_tpl = env.get_template("articles-index.html")
