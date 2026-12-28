@@ -1,0 +1,211 @@
+{
+  "owner": "David P. Rush",
+  "site": "https://davidprush.com",
+  "github": "https://github.com/davidprush",
+  "updated": "2026-12-28",
+  "suite": [
+    {
+      "name": "Hubvessa",
+      "slug": "hubvessa",
+      "tier": "lead",
+      "version": "v2.0.0",
+      "prerelease": false,
+      "tagline": "Command center for projects, roadmaps, and local sessions.",
+      "repoUrl": "https://github.com/davidprush/hubvessa",
+      "screenshots": {
+        "dark": "assets/screenshots/hubvessa-dark.png",
+        "light": "assets/screenshots/hubvessa-light.png"
+      }
+    },
+    {
+      "name": "Nuzeva",
+      "slug": "nuzeva",
+      "tier": "lead",
+      "version": "v1.1.1",
+      "prerelease": false,
+      "tagline": "Notes, news, markets, and a local assistant in one desk.",
+      "repoUrl": "https://github.com/davidprush/nuzeva",
+      "screenshots": {
+        "dark": "assets/screenshots/nuzeva-dark.png",
+        "light": "assets/screenshots/nuzeva-light.png"
+      }
+    },
+    {
+      "name": "Heliora",
+      "slug": "heliora",
+      "tier": "lead",
+      "version": "v1.12.0",
+      "prerelease": false,
+      "tagline": "2549 solar-system flight simulator for Apple Silicon.",
+      "repoUrl": "https://github.com/davidprush/heliora",
+      "screenshots": {
+        "dark": "assets/screenshots/heliora-dark.png",
+        "light": "assets/screenshots/heliora-dark.png"
+      }
+    },
+    {
+      "name": "HiveDeck",
+      "slug": "hivedeck",
+      "tier": "suite",
+      "version": "v2.0.0",
+      "prerelease": false,
+      "tagline": "MLX swarm desktop.",
+      "repoUrl": "https://github.com/davidprush/hivedeck",
+      "screenshots": {
+        "dark": "assets/screenshots/hivedeck-dark.png",
+        "light": "assets/screenshots/hivedeck-light.png"
+      }
+    },
+    {
+      "name": "OpsDeck",
+      "slug": "opsdeck",
+      "tier": "suite",
+      "version": "v1.0.0-86bf964",
+      "badge": "pre",
+      "prerelease": true,
+      "tagline": "Fleet operations.",
+      "repoUrl": "https://github.com/davidprush/opsdeck",
+      "screenshots": {
+        "dark": "assets/screenshots/opsdeck-dark.png",
+        "light": "assets/screenshots/opsdeck-light.png"
+      }
+    },
+    {
+      "name": "Scintora",
+      "slug": "scintora",
+      "tier": "suite",
+      "version": "v1.1.2",
+      "prerelease": false,
+      "tagline": "Sessions that stay.",
+      "repoUrl": "https://github.com/davidprush/scintora",
+      "screenshots": {
+        "dark": "assets/screenshots/scintora-dark.png",
+        "light": "assets/screenshots/scintora-light.png"
+      }
+    },
+    {
+      "name": "Gambora",
+      "slug": "gambora",
+      "tier": "suite",
+      "version": "v1.3.0",
+      "prerelease": false,
+      "tagline": "Native 3D chess.",
+      "repoUrl": "https://github.com/davidprush/gambora",
+      "screenshots": {
+        "dark": "assets/screenshots/gambora-dark.png",
+        "light": "assets/screenshots/gambora-light.png"
+      }
+    },
+    {
+      "name": "Portora",
+      "slug": "portora",
+      "tier": "suite",
+      "version": "v1.1.0",
+      "prerelease": false,
+      "tagline": "Handoff tray.",
+      "repoUrl": "https://github.com/davidprush/portora",
+      "screenshots": {
+        "dark": "assets/screenshots/portora-dark.png",
+        "light": "assets/screenshots/portora-light.png"
+      }
+    },
+    {
+      "name": "Cargora",
+      "slug": "cargora",
+      "tier": "suite",
+      "version": "v1.0.4",
+      "prerelease": false,
+      "tagline": "Parcel desk.",
+      "repoUrl": "https://github.com/davidprush/cargora",
+      "screenshots": {
+        "dark": "assets/screenshots/cargora-dark.png",
+        "light": "assets/screenshots/cargora-light.png"
+      }
+    },
+    {
+      "name": "Nestora",
+      "slug": "nestora",
+      "tier": "suite",
+      "version": "v1.0.0-build.1",
+      "badge": "pre",
+      "prerelease": true,
+      "tagline": "File organizer.",
+      "repoUrl": "https://github.com/davidprush/nestora",
+      "screenshots": {
+        "dark": "assets/screenshots/nestora-dark.png",
+        "light": "assets/screenshots/nestora-light.png"
+      }
+    },
+    {
+      "name": "Keynora",
+      "slug": "keynora",
+      "tier": "suite",
+      "version": "v1.0.0-build.8",
+      "badge": "pre",
+      "prerelease": true,
+      "tagline": "SSH mesh manager.",
+      "repoUrl": "https://github.com/davidprush/keynora",
+      "screenshots": {
+        "dark": "assets/screenshots/keynora-dark.png",
+        "light": "assets/screenshots/keynora-light.png"
+      }
+    }
+  ],
+  "themes": [
+    {
+      "name": "HUDdy themes",
+      "slug": "huddy-themes",
+      "version": "v1.4.0",
+      "tagline": "v1.4.0 · Ghostty, VS Code, Obsidian, btop",
+      "repoUrl": "https://github.com/davidprush/huddy-themes",
+      "screenshots": {
+        "dark": "assets/screenshots/huddy-vscode-dark.png",
+        "light": "assets/screenshots/huddy-vscode-light.png"
+      }
+    },
+    {
+      "name": "KDE Plasma Breeze",
+      "slug": "kde-plasma-breeze-vscode-themes",
+      "version": null,
+      "tagline": "VS Code theme matching Plasma Breeze",
+      "repoUrl": "https://github.com/davidprush/kde-plasma-breeze-vscode-themes",
+      "screenshots": {
+        "dark": "assets/screenshots/breeze-dark.png",
+        "light": "assets/screenshots/breeze-light.png"
+      }
+    }
+  ],
+  "systems": [
+    {
+      "name": "NuzeHub",
+      "slug": "nuzehub",
+      "tagline": "Local-first daily desk",
+      "repoUrl": "https://github.com/davidprush/nuzehub"
+    },
+    {
+      "name": "sshush",
+      "slug": "sshush",
+      "version": "v1.1.11",
+      "tagline": "v1.1.11 · SSH mesh terminal",
+      "repoUrl": "https://github.com/davidprush/sshush"
+    },
+    {
+      "name": "Ops Centre",
+      "slug": "ops-centre",
+      "tagline": "Fleet collector and dashboard",
+      "repoUrl": "https://github.com/davidprush/ops-centre"
+    },
+    {
+      "name": "SwarmHUD",
+      "slug": "swarmhud",
+      "tagline": "Apple Silicon swarm terminal",
+      "repoUrl": "https://github.com/davidprush/swarmhud"
+    },
+    {
+      "name": "Dirlume",
+      "slug": "dirlume",
+      "tagline": "Local-first file organizer",
+      "repoUrl": "https://github.com/davidprush/dirlume"
+    }
+  ]
+}
