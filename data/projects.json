@@ -74,7 +74,7 @@
       "name": "Scintora",
       "slug": "scintora",
       "tier": "suite",
-      "version": "v1.2.0",
+      "version": "v1.2.1",
       "prerelease": false,
       "tagline": "Sessions that stay.",
       "repoUrl": "https://github.com/davidprush/scintora",

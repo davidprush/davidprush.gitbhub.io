@@ -599,16 +599,16 @@ def build_site(repo_root: Path, content_dir: Path, templates_dir: Path, out_dir:
     write_html(
         out_dir / "scintora" / "index.html",
         scintora_tpl.render(
-            page_title="Scintora 1.2.0 — A terminal that glides | David P. Rush",
+            page_title="Scintora 1.2.1 — A terminal that glides | David P. Rush",
             page_description="Native Apple Silicon terminal built in Swift and Metal with pixel-smooth scrolling at your display's refresh rate (up to 120Hz on ProMotion Macs), discreet command blocks with right-click copy, persistent sessions, and review-first local AI.",
             canonical_url=scintora_canonical,
-            og_title="Scintora 1.2.0 — A terminal that glides",
+            og_title="Scintora 1.2.1 — A terminal that glides",
             og_description="Pixel-smooth Metal scrolling at your display's refresh rate (up to 120Hz on ProMotion Macs), discreet command blocks with right-click copy, persistent sessions across restarts, and native Swift + Metal with local AI.",
             og_type="website",
             og_image=f"{SITE_URL}/scintora/media/scintora-1.2.0-demo-poster.png",
             og_image_width=2480,
             og_image_height=1600,
-            og_image_alt="Scintora 1.2.0 native macOS terminal showing smooth scrolling, discreet command blocks, and right-click copy menu",
+            og_image_alt="Scintora 1.2.1 native macOS terminal showing smooth scrolling, discreet command blocks, and right-click copy menu",
             active_nav="scintora",
         ),
     )
