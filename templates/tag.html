@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="/articles/">Articles</a>
+  <span aria-hidden="true">/</span>
+  <a href="/articles/archive/#tags">Tags</a>
+  <span aria-hidden="true">/</span>
+  <span>#{{ tag.slug }}</span>
+</nav>
+
+<section class="articles-head">
+  <div>
+    <p class="eyebrow">Tag Archive</p>
+    <h1>#{{ tag.slug }}</h1>
+    <p class="articles-sub">{{ articles | length }} article{{ '' if (articles | length) == 1 else 's' }} tagged with {{ tag.label }}.</p>
+  </div>
+  <a class="rss-pill" href="/articles/feed.xml">
+    <span class="rss-dot" aria-hidden="true"></span>
+    RSS feed · feed.xml
+  </a>
+</section>
+
+<div class="filter-bar">
+  <div class="pill-row">
+    <a class="filter-pill" href="/articles/">All articles</a>
+    {% for t in all_tags[:10] %}
+    <a class="filter-pill{% if t.slug == tag.slug %} is-active{% endif %}" href="/articles/tags/{{ t.slug }}/">{{ t.label }} <span class="count">{{ t.count }}</span></a>
+    {% endfor %}
+  </div>
+  <a class="filter-pill" href="/articles/archive/">Show by year</a>
+</div>
+
+<section class="articles-grid" aria-label="Tagged articles">
+  {% for item in articles %}
+  <a class="article-card" href="{{ item.url }}">
+    {% if item.cover %}
+    <div class="article-card-cover">
+      <img src="{{ item.cover }}" alt="" loading="lazy" decoding="async">
+    </div>
+    {% endif %}
+    <div class="article-card-body">
+      <div class="article-card-meta">
+        <span>{{ item.date_display }}</span>
+        <span class="amber">{{ item.reading_time }} min · {{ item.word_count_fmt }} words</span>
+      </div>
+      <h2 class="article-card-title">{{ item.title }}</h2>
+      <p class="article-card-summary">{{ item.summary }}</p>
+      <div class="tag-list">
+        {% for t in item.tags[:4] %}
+        <span class="tag-chip">#{{ t.slug }}</span>
+        {% endfor %}
+      </div>
+    </div>
+  </a>
+  {% endfor %}
+</section>
+{% endblock %}

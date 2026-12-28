@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="/articles/">Articles</a>
+  <span aria-hidden="true">/</span>
+  <span>{{ heading_label }}</span>
+</nav>
+
+<section class="articles-head">
+  <div>
+    <p class="eyebrow">{{ eyebrow }}</p>
+    <h1>{{ heading_label }}</h1>
+    <p class="articles-sub">{{ subtitle }}</p>
+  </div>
+  <a class="rss-pill" href="/articles/feed.xml">
+    <span class="rss-dot" aria-hidden="true"></span>
+    RSS feed · feed.xml
+  </a>
+</section>
+
+{% if year_groups %}
+<div class="filter-bar">
+  <div class="pill-row">
+    <a class="filter-pill{% if not active_year %} is-active{% endif %}" href="/articles/archive/">All years</a>
+    {% for y in all_years %}
+    <a class="filter-pill{% if active_year == y.year %} is-active{% endif %}" href="/articles/year/{{ y.year }}/">{{ y.year }} <span class="count">{{ y.count }}</span></a>
+    {% endfor %}
+  </div>
+  <a class="filter-pill" href="/articles/">&larr; Back to Articles</a>
+</div>
+
+{% for group in year_groups %}
+<section class="archive-year-group" aria-labelledby="year-{{ group.year }}">
+  <div class="archive-year-head">
+    <h2 id="year-{{ group.year }}">{{ group.year }}</h2>
+    <a href="/articles/year/{{ group.year }}/">{{ group.articles | length }} article{{ '' if (group.articles | length) == 1 else 's' }}</a>
+  </div>
+  <div class="archive-rows">
+    {% for item in group.articles %}
+    <a class="archive-row" href="{{ item.url }}">
+      <span class="archive-row-date">{{ item.date_display }}</span>
+      <span class="archive-row-title">{{ item.title }}</span>
+      <span class="archive-row-meta">{{ item.reading_time }} min</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+
+{% if all_tags %}
+<section id="tags" class="archive-year-group" aria-labelledby="all-tags-heading">
+  <div class="archive-year-head">
+    <h2 id="all-tags-heading">All Tags</h2>
+    <span>{{ all_tags | length }} tags</span>
+  </div>
+  <div class="pill-row">
+    {% for t in all_tags %}
+    <a class="filter-pill" href="/articles/tags/{{ t.slug }}/">#{{ t.slug }} <span class="count">{{ t.count }}</span></a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% else %}
+<section class="empty-state">
+  <div>
+    <p class="eyebrow">Archive</p>
+    <h2>No published articles yet.</h2>
+    <p>Once articles are published, this archive groups every entry cleanly by year and tag.</p>
+    <div class="empty-actions">
+      <a class="btn primary" href="/articles/">Back to Articles</a>
+      <a class="btn" href="/articles/feed.xml">RSS Feed</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

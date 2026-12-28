@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="articles-head">
+  <div>
+    <p class="eyebrow">Writing · Notes · Build Logs</p>
+    <h1>Articles</h1>
+    <p class="articles-sub">Notes on native Apple Silicon software, local-first systems, and design.</p>
+  </div>
+  <a class="rss-pill" href="/articles/feed.xml" aria-label="Subscribe to Articles RSS feed">
+    <span class="rss-dot" aria-hidden="true"></span>
+    RSS feed · feed.xml
+  </a>
+</section>
+
+{% if total_articles == 0 %}
+<section class="empty-state" aria-label="Articles coming soon">
+  <div>
+    <p class="eyebrow">Coming Soon</p>
+    <h2>First articles are on the workbench.</h2>
+    <p>Engineering notes, Apple Silicon architecture write-ups, and build logs will appear here as they are published. Subscribe via RSS to catch the first release, or explore the native macOS suite in the meantime.</p>
+    <div class="empty-actions">
+      <a class="btn primary" href="/articles/feed.xml">Subscribe via RSS</a>
+      <a class="btn" href="/#suite">Explore the Suite</a>
+      <a class="btn" href="https://github.com/davidprush" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <div class="empty-topics">
+    <p class="empty-topics-title">Topics Ahead</p>
+    <ul class="empty-topic-list">
+      <li><strong>Native Apple Silicon</strong><span>Swift · SwiftUI · Metal</span></li>
+      <li><strong>Local-First AI &amp; MLX</strong><span>Swarms · Privacy</span></li>
+      <li><strong>Developer Aesthetics</strong><span>HUDdy · Glass UI</span></li>
+      <li><strong>Fleet &amp; Systems</strong><span>SSH · Reliability</span></li>
+    </ul>
+  </div>
+</section>
+{% else %}
+<div class="articles-toolbar">
+  <label class="search-box">
+    <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input type="search" placeholder="Search titles, summaries, tags, and article text..." aria-label="Search articles" data-article-search>
+    <span class="search-kbd" aria-hidden="true">/</span>
+  </label>
+  <div class="sort-group" role="group" aria-label="Sort articles">
+    <span class="sort-label">Sort</span>
+    <button class="sort-btn" type="button" data-article-sort="newest" aria-pressed="true">Newest</button>
+    <button class="sort-btn" type="button" data-article-sort="oldest" aria-pressed="false">Oldest</button>
+    <button class="sort-btn" type="button" data-article-sort="reading" aria-pressed="false">Reading time</button>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <div class="pill-row" aria-label="Filter by tag">
+    <a class="filter-pill is-active" href="/articles/">All <span class="count">{{ total_articles }}</span></a>
+    {% for t in top_tags %}
+    <a class="filter-pill" href="/articles/tags/{{ t.slug }}/">{{ t.label }} <span class="count">{{ t.count }}</span></a>
+    {% endfor %}
+    {% if extra_tag_count > 0 %}
+    <a class="filter-pill" href="/articles/archive/#tags">+{{ extra_tag_count }} more</a>
+    {% endif %}
+  </div>
+  <div class="pill-row" aria-label="Filter by year">
+    <span class="filter-label">Year</span>
+    <a class="filter-pill is-active" href="/articles/">All</a>
+    {% for y in years %}
+    <a class="filter-pill" href="/articles/year/{{ y.year }}/">{{ y.year }} <span class="count">{{ y.count }}</span></a>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="search-status" data-search-status hidden>
+  <span data-search-status-text></span>
+  <button class="search-clear" type="button" data-search-clear>Clear</button>
+</div>
+
+<div class="articles-grid" data-search-results hidden></div>
+
+<div data-static-articles>
+  {% if featured_article %}
+  <a class="featured-article{% if not featured_article.cover %} no-cover{% endif %}" href="{{ featured_article.url }}">
+    {% if featured_article.cover %}
+    <div class="featured-cover">
+      <img src="{{ featured_article.cover }}" alt="" loading="eager" decoding="async">
+    </div>
+    {% endif %}
+    <div class="featured-body">
+      <div class="article-meta">
+        <span class="badge-featured">Featured</span>
+        {% if featured_article.draft %}<span class="draft-pill">Draft</span>{% endif %}
+        <span>{{ featured_article.date_display }}</span>
+        <span class="amber">{{ featured_article.reading_time }} min · {{ featured_article.word_count_fmt }} words</span>
+      </div>
+      <h2 class="featured-title">{{ featured_article.title }}</h2>
+      <p class="featured-summary">{{ featured_article.summary }}</p>
+      <div class="featured-foot">
+        <div class="tag-list">
+          {% for t in featured_article.tags %}
+          <span class="tag-chip">#{{ t.slug }}</span>
+          {% endfor %}
+          {% if featured_article.series %}
+          <span class="tag-chip series-chip">Series · {{ featured_article.series }}</span>
+          {% endif %}
+        </div>
+        <span class="read-link">Read article &rarr;</span>
+      </div>
+    </div>
+  </a>
+  {% endif %}
+
+  {% if grid_articles %}
+  <section class="articles-grid" aria-label="Articles list">
+    {% for item in grid_articles %}
+    <a class="article-card" href="{{ item.url }}">
+      {% if item.cover %}
+      <div class="article-card-cover">
+        <img src="{{ item.cover }}" alt="" loading="lazy" decoding="async">
+      </div>
+      {% endif %}
+      <div class="article-card-body">
+        <div class="article-card-meta">
+          <span>{{ item.date_display }}{% if item.draft %} · DRAFT{% endif %}</span>
+          <span class="amber">{{ item.reading_time }} min · {{ item.word_count_fmt }} words</span>
+        </div>
+        <h3 class="article-card-title">{{ item.title }}</h3>
+        <p class="article-card-summary">{{ item.summary }}</p>
+        <div class="tag-list">
+          {% for t in item.tags[:4] %}
+          <span class="tag-chip">#{{ t.slug }}</span>
+          {% endfor %}
+          {% if item.series %}
+          <span class="tag-chip series-chip">{{ item.series }}</span>
+          {% endif %}
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <nav class="pagination-bar" aria-label="Articles pagination">
+    <div class="pagination-info">Showing {{ range_start }}&ndash;{{ range_end }} of {{ total_articles }} &middot; {{ per_page }} per page</div>
+    <div class="pagination-controls">
+      {% if prev_url %}
+      <a class="page-btn" href="{{ prev_url }}">&lsaquo; Prev</a>
+      {% else %}
+      <span class="page-btn is-disabled" aria-disabled="true">&lsaquo; Prev</span>
+      {% endif %}
+      {% for p in page_links %}
+      <a class="page-btn{% if p.current %} is-current{% endif %}" href="{{ p.url }}"{% if p.current %} aria-current="page"{% endif %}>{{ p.num }}</a>
+      {% endfor %}
+      {% if next_url %}
+      <a class="page-btn" href="{{ next_url }}">Next &rsaquo;</a>
+      {% else %}
+      <span class="page-btn is-disabled" aria-disabled="true">Next &rsaquo;</span>
+      {% endif %}
+      <a class="page-btn" href="/articles/archive/">Show by year</a>
+    </div>
+  </nav>
+</div>
+{% endif %}
+{% endblock %}

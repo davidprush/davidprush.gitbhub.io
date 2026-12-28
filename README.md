@@ -1,9 +1,9 @@
 # davidprush.com
 
-> **Personal portfolio of David P. Rush — showcasing eleven native macOS Apple Silicon apps in Swift, SwiftUI, Metal, and MLX, developer themes, and local-first systems.**
+> **Personal portfolio and technical articles of David P. Rush — showcasing eleven native macOS Apple Silicon apps in Swift, SwiftUI, Metal, and MLX, developer themes, local-first systems, and drop-in Markdown writing.**
 
 ![Site](https://img.shields.io/badge/site-davidprush.com-0c7f78)
-![Hosting](https://img.shields.io/badge/GitHub%20Pages-Static%20HTML%2FCSS-12202b)
+![Hosting](https://img.shields.io/badge/GitHub%20Pages-GitHub%20Actions-12202b)
 ![Appearance](https://img.shields.io/badge/appearance-System%20Light%20%7C%20Dark-5ee0d0)
 ![License](https://img.shields.io/github/license/davidprush/davidprush.gitbhub.io)
 
@@ -13,20 +13,20 @@
 
 | Field | Value |
 | --- | --- |
-| Live URL | [https://davidprush.com](https://davidprush.com) (custom domain via `CNAME`) |
-| Hosting | GitHub Pages from `main` `/` with `.nojekyll` (pure static, no build step) |
-| Stack | Semantic HTML5, modern CSS with `backdrop-filter` glass, `data/projects.json`, minimal progressive `assets/app.js` |
+| Live URL | [https://davidprush.com](https://davidprush.com) (custom domain via byte-locked `CNAME`) |
+| Hosting | GitHub Pages via `.github/workflows/pages.yml` (`actions/upload-pages-artifact` + `actions/deploy-pages`) |
+| Stack | Semantic HTML5, HUDdy-inspired frosted-glass CSS, `data/projects.json`, Python static Articles builder |
 | Appearance | Automatic System Light & Dark via `prefers-color-scheme` and paired `<picture>` screenshots |
-| Project Data | `data/projects.json` (11 native Apple Silicon apps, 2 developer theme suites, 5 local-first foundations) |
+| Articles | Drop-in Markdown in `content/articles/` → static `/articles/`, pagination, tags, year archive, search JSON, RSS, sitemap |
 | License | MIT (see [LICENSE](LICENSE)) |
 
 ## Why davidprush.com
 
-`davidprush.com` is a fast, zero-tracker static portfolio that puts real software front and center. Every featured project links directly to its public GitHub repository, displays verified release tags, and uses real Light and Dark product screenshots rather than synthetic mockups.
+`davidprush.com` is a fast, zero-tracker static portfolio and technical writing site that puts real software and engineering notes front and center. Every featured project links directly to its public GitHub repository, displays verified release tags, and uses real Light and Dark product screenshots rather than synthetic mockups.
 
-- **Zero framework overhead.** Plain HTML and CSS served straight from GitHub Pages with `.nojekyll`.
-- **Works with JavaScript off.** All cards, links, and version badges are pre-rendered in `index.html`; `assets/app.js` only performs optional progressive badge sync from `data/projects.json`.
-- **True Light and Dark parity.** System appearance switches both the HUDdy-inspired frosted-glass palette and every app screenshot via `<picture>` media queries.
+- **Zero framework overhead.** Plain HTML and CSS paired with a small pinned Python builder for static articles.
+- **Works with JavaScript off.** Every portfolio card, article page, tag archive, year archive, pagination link, and collapsible `<details>` table of contents works natively without JS; progressive JS adds instant search and 1-click code copy.
+- **Drop-in Markdown publishing.** Add a `.md` file to `content/articles/` and push to `main` — GitHub Actions validates frontmatter, builds `_site/`, asserts the 14-byte `CNAME` lock, and deploys.
 - **Privacy first.** Zero analytics, zero third-party trackers, zero external font CDNs, and EXIF-stripped local assets.
 
 ## Features
@@ -35,6 +35,7 @@
 - **11-App Apple Silicon Suite:** Highlights Hubvessa, Nuzeva, and Heliora as visual leads, followed by HiveDeck, OpsDeck, Scintora, Gambora, Portora, Cargora, Nestora, and Keynora with prereleases labeled clearly.
 - **Developer Aesthetics:** Features HUDdy Themes (Ghostty, VS Code, Obsidian, btop) and KDE Plasma Breeze for VS Code with real Dark and Light editor captures.
 - **Systems Foundations:** Links to NuzeHub, sshush, Ops Centre, SwarmHUD, and Dirlume.
+- **Drop-In Articles Section (`/articles/`):** Liquid-glass Light/Dark index and reader with sticky collapsible TOC + reading progress, Pygments syntax-highlighted code blocks with 1-click Copy, styled callouts, captioned Retina images, static pagination (12 per page), tag and year archives, client-side search (`search-index.json`), RSS 2.0 feed (`feed.xml`), and automatic `sitemap.xml`.
 - **Responsive Layout:** Adapts cleanly across desktop (`1440px`), tablet, and mobile (`390px`) viewports with zero horizontal overflow.
 
 ## Screenshots
@@ -48,56 +49,72 @@
 ## Requirements & Local Preview
 
 - Any modern web browser (Safari, Brave, Firefox, Chrome).
-- Python 3 (built into macOS and Linux) or any static HTTP server for local preview.
-- No Node build step, no Ruby/Jekyll install, and no external dependencies required.
+- Python 3.12+ with pinned dependencies from `scripts/requirements.txt` to build the static Articles section into `_site/`.
 
 ## Quick Start & Usage
 
-Clone the repository and serve the static site locally:
+Clone the repository, install the pinned builder dependencies, build `_site/`, and preview locally:
 
 ```sh
 git clone https://github.com/davidprush/davidprush.gitbhub.io.git
 cd davidprush.gitbhub.io
-python3 -m http.server 4173 --bind 127.0.0.1
+python3 -m venv .venv && .venv/bin/pip install -r scripts/requirements.txt
+.venv/bin/python scripts/build_articles.py --out _site --drafts
+python3 -m http.server 4173 --bind 127.0.0.1 --directory _site
 ```
 
 Expected output:
 
 ```text
+Built .../_site: 0 article(s), 1 index page(s), 0 tag page(s), 0 year page(s), 3 sitemap URL(s). CNAME verified (14 bytes).
 Serving HTTP on 127.0.0.1 port 4173 (http://127.0.0.1:4173/) ...
 ```
 
-Open `http://127.0.0.1:4173/` in your browser and toggle your OS appearance between Light and Dark to verify automatic theme and screenshot switching.
+Open `http://127.0.0.1:4173/` and `http://127.0.0.1:4173/articles/` in your browser and toggle your OS appearance between Light and Dark to verify automatic theme switching.
+
+### Publishing a New Article
+
+1. Copy `content/articles/_template.md` to `content/articles/YYYY-MM-DD-your-slug.md`.
+2. Fill in the YAML frontmatter (`title`, `date`, `summary`, `tags`, plus optional `series`, `cover`, `featured`, `updated`, `draft`).
+3. Place any article images in `content/articles/assets/<slug>/` and reference them by filename.
+4. Preview locally with `--drafts`, then set `draft: false` (or remove `draft`) and push to `main`. GitHub Actions builds `_site/` and deploys to `davidprush.com`.
 
 ## Architecture & Repository Layout
 
 ```text
 .
-├── CNAME                   Custom domain lock (davidprush.com, 14 bytes, untouched)
-├── .nojekyll               Serves static HTML/CSS directly on GitHub Pages
-├── index.html              Pre-rendered semantic portfolio page
-├── favicon.svg             Vector site mark
-├── robots.txt              Crawler rules pointing to sitemap.xml
-├── sitemap.xml             Canonical URL entry for https://davidprush.com/
+├── CNAME                           Custom domain lock (davidprush.com, 14 bytes, untouched)
+├── .nojekyll                       Disables Jekyll processing on GitHub Pages
+├── .github/workflows/pages.yml     Static build, CNAME byte-check, and Pages deploy workflow
+├── index.html                      Pre-rendered semantic portfolio page
+├── content/
+│   └── articles/                   Drop-in Markdown articles (_template.md + assets/<slug>/)
+├── scripts/
+│   ├── build_articles.py           Frontmatter validator and static site/Articles builder
+│   └── requirements.txt            Pinned Jinja2, Markdown, Pygments, and PyYAML versions
+├── templates/                      Jinja2 templates (base, index, reader, archive, tag)
 ├── data/
-│   └── projects.json       Structured catalog of featured repos and release tags
+│   └── projects.json               Structured catalog of featured repos and release tags
 ├── assets/
-│   ├── styles.css          System Light/Dark frosted-glass stylesheet
-│   ├── app.js              Optional progressive version sync from projects.json
-│   └── screenshots/        Curated, EXIF-stripped Dark & Light app screenshots
+│   ├── styles.css                  System Light/Dark frosted-glass stylesheet
+│   ├── articles.css                Articles index, reader, TOC, callouts, and Pygments styles
+│   ├── articles.js                 Progressive search, reading progress, and code copy
+│   ├── app.js                      Optional progressive version sync from projects.json
+│   ├── brand/                      Vector brand mark
+│   └── screenshots/                Curated, EXIF-stripped Dark & Light app screenshots
 ├── docs/
-│   └── screenshots/        Curated Light/Dark Retina previews for this README
-├── README.md               This file
-├── CONTRIBUTING.md         Contribution guidelines
-├── GROK_CONTEXT.md         Public-safe orientation notes for AI coding agents
-└── LICENSE                 MIT License
+│   └── screenshots/                Curated Light/Dark Retina previews for this README
+├── README.md                       This file
+├── CONTRIBUTING.md                 Contribution guidelines
+├── GROK_CONTEXT.md                 Public-safe orientation notes for AI coding agents
+└── LICENSE                         MIT License
 ```
 
 ## Configuration
 
-- **Custom domain:** Controlled exclusively by `CNAME` (`davidprush.com`, 14 bytes, no trailing newline). Never modify or delete `CNAME`.
+- **Custom domain:** Controlled exclusively by `CNAME` (`davidprush.com`, 14 bytes, no trailing newline). Both `scripts/build_articles.py` and `.github/workflows/pages.yml` verify the exact byte count and SHA-256 on every build.
+- **GitHub Pages source:** Set repository Pages source to **GitHub Actions** once so `.github/workflows/pages.yml` deploys `_site/` automatically on pushes to `main`.
 - **Updating projects:** Update release tags or descriptions in `data/projects.json` and keep the matching pre-rendered markup in `index.html` in sync so the page stays accurate even with JavaScript disabled.
-- **Screenshots:** Place new EXIF-stripped Light and Dark PNGs in `assets/screenshots/` and update `docs/screenshots/` when the site layout changes.
 
 ## Contributing
 
@@ -106,6 +123,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on proposing fixes or impr
 ## Roadmap & Acknowledgments
 
 - Keep featured release tags and screenshots aligned with new public releases across the Apple Silicon suite.
+- Publish engineering notes, Apple Silicon architecture write-ups, and build logs via `content/articles/`.
 - Maintain strict privacy hygiene: zero trackers, zero personal emails, and EXIF-stripped assets on every update.
 
 ## License

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block content %}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="/articles/">Articles</a>
+  {% if article.series %}
+  <span aria-hidden="true">/</span>
+  <span>{{ article.series }}</span>
+  {% endif %}
+  <span aria-hidden="true">/</span>
+  <span>{{ article.title }}</span>
+</nav>
+
+<article>
+  <header class="article-hero">
+    <div class="article-meta">
+      {% if article.series %}<span class="series-pill">Series &middot; {{ article.series }}</span>{% endif %}
+      {% if article.draft %}<span class="draft-pill">Draft</span>{% endif %}
+      <time datetime="{{ article.date_iso }}">{{ article.date_display }}</time>
+      {% if article.updated_display %}<span>Updated {{ article.updated_display }}</span>{% endif %}
+      <span class="amber">{{ article.reading_time }} min read &middot; {{ article.word_count_fmt }} words</span>
+    </div>
+    <h1>{{ article.title }}</h1>
+    <p class="lead">{{ article.summary }}</p>
+    <div class="tag-list">
+      {% for t in article.tags %}
+      <a class="tag-chip" href="/articles/tags/{{ t.slug }}/">#{{ t.slug }}</a>
+      {% endfor %}
+    </div>
+    {% if article.cover %}
+    <div class="article-hero-cover">
+      <img src="{{ article.cover }}" alt="" loading="eager" decoding="async">
+    </div>
+    {% endif %}
+  </header>
+
+  <div class="reader-layout{% if not article.toc %} no-toc{% endif %}">
+    {% if article.toc %}
+    <aside class="toc-card" aria-label="Table of contents">
+      <details open>
+        <summary>
+          <span>On this page</span>
+          <span class="toc-chevron" aria-hidden="true">&#9662;</span>
+        </summary>
+        <ul class="toc-list">
+          {% for h in article.toc %}
+          <li class="toc-h{{ h.level }}"><a href="#{{ h.id }}"{% if loop.first %} class="is-active"{% endif %}>{{ h.text }}</a></li>
+          {% endfor %}
+        </ul>
+      </details>
+      <div class="reading-progress" aria-hidden="true">
+        <div class="progress-track"><div class="progress-fill" data-progress-fill></div></div>
+        <div class="progress-label" data-progress-label>0% read</div>
+      </div>
+    </aside>
+    {% endif %}
+
+    <div class="prose">
+      {{ article.html | safe }}
+    </div>
+  </div>
+</article>
+
+{% if prev_article or next_article %}
+<nav class="prev-next" aria-label="Adjacent articles">
+  {% if prev_article %}
+  <a class="prev-next-card" href="{{ prev_article.url }}">
+    <span class="prev-next-dir">&larr; Previous</span>
+    <span class="prev-next-title">{{ prev_article.title }}</span>
+  </a>
+  {% else %}
+  <div></div>
+  {% endif %}
+  {% if next_article %}
+  <a class="prev-next-card is-next" href="{{ next_article.url }}">
+    <span class="prev-next-dir">Next &rarr;</span>
+    <span class="prev-next-title">{{ next_article.title }}</span>
+  </a>
+  {% endif %}
+</nav>
+{% endif %}
+
+{% if related_articles %}
+<section class="related-section" aria-labelledby="related-heading">
+  <h2 id="related-heading" class="related-heading">Related Articles &middot; Shared Tags</h2>
+  <div class="related-grid">
+    {% for rel in related_articles %}
+    <a class="related-card" href="{{ rel.url }}">
+      <span class="related-date">{{ rel.date_display }}</span>
+      <span class="related-title">{{ rel.title }}</span>
+      <span class="related-meta">{{ rel.reading_time }} min{% if rel.shared_tag %} &middot; #{{ rel.shared_tag }}{% endif %}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

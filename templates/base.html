@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ page_description }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <link rel="alternate" type="application/rss+xml" title="David P. Rush — Articles" href="https://davidprush.com/articles/feed.xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:title" content="{{ og_title | default(page_title) }}">
+  <meta property="og:description" content="{{ og_description | default(page_description) }}">
+  <meta property="og:type" content="{{ og_type | default('website') }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:site_name" content="David P. Rush">
+  <meta property="og:image" content="{{ og_image | default('https://davidprush.com/og-card-1200x630.png') }}">
+  {% if article is defined and article %}
+  <meta property="article:published_time" content="{{ article.date_iso }}">
+  {% if article.updated_iso %}<meta property="article:modified_time" content="{{ article.updated_iso }}">{% endif %}
+  {% for t in article.tags %}<meta property="article:tag" content="{{ t.label }}">{% endfor %}
+  {% endif %}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ og_title | default(page_title) }}">
+  <meta name="twitter:description" content="{{ og_description | default(page_description) }}">
+  <meta name="twitter:image" content="{{ og_image | default('https://davidprush.com/og-card-1200x630.png') }}">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/articles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="brand" href="/"><img class="mark" src="/assets/brand/dr-prism-master.svg" alt="" width="28" height="28">David P. Rush</a>
+      <nav class="links" aria-label="Primary">
+        <a href="/#suite">Suite</a>
+        <a href="/#themes">Themes</a>
+        <a href="/#systems">Systems</a>
+        <a href="/articles/" aria-current="page">Articles</a>
+        <a href="https://github.com/davidprush" rel="noopener">GitHub</a>
+      </nav>
+      <div class="mode" aria-label="Appearance mode">
+        <span class="mode-dark">System Dark</span>
+        <span class="mode-light">System Light</span>
+      </div>
+    </header>
+
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site">
+      <div>
+        <strong>David P. Rush</strong><br>
+        <span>Native macOS software, themes, and local-first systems.</span>
+      </div>
+      <div class="footlinks">
+        <a href="/articles/feed.xml">Articles RSS</a>
+        <a href="https://github.com/davidprush" rel="noopener">github.com/davidprush</a>
+        <a href="https://davidprush.com">davidprush.com</a>
+      </div>
+    </footer>
+  </div>
+  <script src="/assets/articles.js" defer></script>
+</body>
+</html>
