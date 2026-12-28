@@ -263,6 +263,20 @@
   white-space: nowrap;
 }
 
+/* Native macOS translucency */
+.scintora-subhead {
+  margin: 22px 4px 12px;
+  font-size: 18px;
+  font-weight: 620;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.shot-pair-translucent .shot-card img {
+  aspect-ratio: 2720 / 1840;
+  object-fit: contain;
+}
+
 /* Bottom CTA banner */
 .scintora-cta-panel {
   margin-top: 32px;
